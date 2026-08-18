@@ -8,7 +8,7 @@ from .forms import AlumnoModelForm
 
 def lista_alumnos(request):
     """
-    Vista de listado con buscador por Q Objects (B1) y estadísticas con aggregate() (B2).
+    Vista de listado con buscador por Q Objects  y estadísticas con aggregate() .
     """
     termino = request.GET.get('q', '').strip()
 
@@ -78,7 +78,7 @@ def editar_alumno(request, legajo):
     Vista de edición. Misma lógica de POST-Redirect-GET que el alta,
     pero parte de una instancia existente (instance=alumno) en lugar
     de un formulario vacío.
-    Protegida con @login_required (B3).
+    Protegida con @login_required .
     """
     alumno = get_object_or_404(Alumno, legajo=legajo)
 
@@ -100,7 +100,7 @@ def baja_alumno(request, legajo):
     Vista de baja. Pide confirmación con GET (muestra una página de
     "¿estás seguro?") y recién elimina con POST, para evitar que un
     link o un bot borre un alumno por accidente.
-    Protegida con @login_required (B3).
+    Protegida con @login_required .
     """
     alumno = get_object_or_404(Alumno, legajo=legajo)
 
