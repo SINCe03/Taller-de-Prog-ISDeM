@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de {{ alumno.nombre }}{% endblock %}
+
+{% block contenido %}
+    <h2>Detalle del Alumno</h2>
+
+    <table class="tabla-detalle">
+        <tr><th>Nombre</th><td>{{ alumno.nombre }}</td></tr>
+        <tr><th>Apellido</th><td>{{ alumno.apellido }}</td></tr>
+        <tr><th>Email</th><td>{{ alumno.email }}</td></tr>
+        <tr><th>Legajo</th><td>{{ alumno.legajo }}</td></tr>
+        <tr><th>Activo</th><td>{% if alumno.activo %}Sí{% else %}No{% endif %}</td></tr>
+        <tr><th>Fecha de alta</th><td>{{ alumno.fecha_alta }}</td></tr>
+    </table>
+
+    <div class="acciones-form">
+        <a href="{% url 'alumnos:lista' %}" class="btn btn-secundario">← Volver al listado</a>
+        <a href="{% url 'alumnos:editar' alumno.legajo %}" class="btn btn-primario">Editar</a>
+        <a href="{% url 'alumnos:baja' alumno.legajo %}" class="btn btn-peligro">Eliminar</a>
+    </div>
+{% endblock %}

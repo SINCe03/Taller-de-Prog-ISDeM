@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar {{ alumno.nombre }}{% endblock %}
+
+{% block contenido %}
+    <h2>Eliminar Alumno</h2>
+
+    <div class="confirmacion-baja">
+        <p>¿Estás seguro de que querés eliminar al siguiente alumno? Esta acción no se puede deshacer.</p>
+
+        <table class="tabla-detalle">
+            <tr><th>Nombre</th><td>{{ alumno.nombre }}</td></tr>
+            <tr><th>Apellido</th><td>{{ alumno.apellido }}</td></tr>
+            <tr><th>Email</th><td>{{ alumno.email }}</td></tr>
+            <tr><th>Legajo</th><td>{{ alumno.legajo }}</td></tr>
+        </table>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="acciones-form">
+                <button type="submit" class="btn btn-peligro">Sí, eliminar</button>
+                <a href="{% url 'alumnos:detalle' alumno.legajo %}" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

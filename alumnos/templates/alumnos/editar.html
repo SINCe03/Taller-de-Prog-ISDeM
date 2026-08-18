@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar {{ alumno.nombre }}{% endblock %}
+
+{% block contenido %}
+    <h2>Editar Alumno</h2>
+    <p class="subtitulo">Legajo {{ alumno.legajo }} — {{ alumno.apellido }}, {{ alumno.nombre }}</p>
+
+    <form method="post" class="form-alta">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="campo-form">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="errores">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="acciones-form">
+            <button type="submit" class="btn btn-primario">Guardar cambios</button>
+            <a href="{% url 'alumnos:detalle' alumno.legajo %}" class="btn btn-secundario">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}

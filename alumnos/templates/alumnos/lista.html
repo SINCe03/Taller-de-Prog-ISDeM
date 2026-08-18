@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Alumnos{% endblock %}
+
+{% block contenido %}
+    <h2>Listado de Alumnos</h2>
+    <!-- B2: Estadisticas -->
+<div class="estadisticas">
+    <div class="stat-card">
+        <span class="stat-label">Total</span>
+        <span class="stat-valor">{{ total }}</span>
+    </div>
+    <div class="stat-card stat-activos">
+        <span class="stat-label">Activos</span>
+        <span class="stat-valor">{{ activos }}</span>
+    </div>
+    <div class="stat-card stat-inactivos">
+        <span class="stat-label">Inactivos</span>
+        <span class="stat-valor">{{ inactivos }}</span>
+    </div>
+</div>
+
+<!-- B1: Buscador -->
+<form method="get" class="form-busqueda">
+    <input type="text" name="q"
+            value="{{ termino }}"
+            placeholder="Buscar por nombre, apellido o email..."
+            class="input-busqueda">
+    <button type="submit" class="btn btn-buscar">Buscar</button>
+    {% if termino %}
+        <a href="{% url 'alumnos:lista' %}" class="btn-limpiar"> Limpiar</a>
+    {% endif %}
+</form>
+
+{% if termino %}
+    <p class="resultado-busqueda">
+        Se encontraron <strong>{{ cantidad }}</strong>
+        resultado{% if cantidad != 1 %}s{% endif %}
+        para "{{ termino }}"
+    </p>
+{% endif %}
+
+    {% if alumnos %}
+        <table class="tabla-alumnos">
+            <thead>
+                <tr>
+                    <th>Apellido</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Legajo</th>
+                    <th>Activo</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alumno in alumnos %}
+                    <tr>
+                        <td>{{ alumno.apellido }}</td>
+                        <td>{{ alumno.nombre }}</td>
+                        <td>{{ alumno.email }}</td>
+                        <td>{{ alumno.legajo }}</td>
+                        <td>{% if alumno.activo %}SI{% else %}NO{% endif %}</td>
+                        <td><a href="{% url 'alumnos:detalle' alumno.legajo %}">Ver detalle</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay alumnos registrados todavía.</p>
+    {% endif %}
+{% endblock %}

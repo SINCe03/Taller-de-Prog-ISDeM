@@ -1,0 +1,19 @@
+# Variables de entorno — nunca subir al repositorio
+.env
+
+# Base de datos local
+db.sqlite3
+
+# Caché de Python compilado
+__pycache__/
+*.pyc
+*.pyo
+
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

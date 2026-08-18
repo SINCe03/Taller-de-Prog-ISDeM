@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Instituto{% endblock %} • ISDEM</title>
+    <link rel="stylesheet" href="{% static 'alumnos/css/estilos.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>🎓 Instituto Superior del Milagro</h1>
+        <nav>
+            <a href="{% url 'alumnos:lista' %}">Listado de alumnos</a>
+            <a href="{% url 'alumnos:alta' %}">+ Nuevo alumno</a>
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="mensajes">
+            {% for message in messages %}
+                <div class="mensaje mensaje-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="contenido">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>ISDEM N° 8207 — Taller de Programación — Comisión 2.1</p>
+    </footer>
+
+</body>
+</html>
