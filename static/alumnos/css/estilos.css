@@ -293,4 +293,134 @@ footer {
     color: #666;
     font-size: .95rem;
     margin-bottom: 1rem;
+
+
+    /* ============================================================
+    Estilos agregados para el modulo de Materias
+   ============================================================ */
+
+/* ── Tabla de materias ── */
+.tabla-materias {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.tabla-materias th {
+    background: #1F4E79;
+    color: white;
+    text-align: left;
+    padding: 0.6rem;
+}
+
+.tabla-materias td {
+    padding: 0.6rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla-materias tr:nth-child(even) {
+    background: #f0f4f8;
+}
+
+/* ── Botones adicionales ──────────────────────────────────── */
+.btn-secundario {
+    display: inline-block;
+    padding: 0.55rem 1.3rem;
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.btn-secundario:hover {
+    background: #565e64;
+}
+
+.btn-peligro {
+    display: inline-block;
+    padding: 0.55rem 1.3rem;
+    background: #7B1C2E;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-peligro:hover {
+    background: #5e1522;
+}
+
+/* ── Busqueda ──────────────────────────────────────────────── */
+.input-busqueda {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.55rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.btn-buscar {
+    padding: 0.55rem 1.3rem;
+    background: #1F4E79;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-limpiar {
+    color: #7B1C2E;
+    text-decoration: none;
+    font-size: 0.9rem;
+    align-self: center;
+}
+
+/* ── Filas de acciones ──────────────────────────────────────── */
+.acciones-fila {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.acciones-fila form {
+    display: inline;
+}
+
+.acciones-fila button {
+    border: none;
+    background: none;
+    color: #7B1C2E;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    padding: 0;
+}
+
+/* ── Contenedor de botones al pie ─────────────────────────────── */
+.acciones-form {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    align-items: center;
+}
+
+/* ── Confirmacion de baja ─────────────────────────────────────── */
+.confirmacion-baja {
+    max-width: 600px;
+}
+
+.subtitulo {
+    color: #666;
+    font-style: italic;
+    margin-top: -0.5rem;
+}
 }

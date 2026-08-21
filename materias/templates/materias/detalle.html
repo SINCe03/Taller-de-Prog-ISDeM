@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de {{ materia.nombre }}{% endblock %}
+
+{% block contenido %}
+    <h2>Detalle de la Materia</h2>
+
+    <table class="tabla-detalle">
+        <tr><th>Codigo</th><td>{{ materia.codigo }}</td></tr>
+        <tr><th>Nombre</th><td>{{ materia.nombre }}</td></tr>
+        <tr><th>Docente</th><td>{{ materia.docente }}</td></tr>
+        <tr><th>Cuatrimestre</th><td>{{ materia.get_cuatrimestre_display }}</td></tr>
+        <tr><th>Cupo</th><td>{{ materia.cupo|default:"Sin limite" }}</td></tr>
+    </table>
+
+    <div class="acciones-form">
+        <a href="{% url 'materias:lista' %}" class="btn btn-secundario">← Volver al listado</a>
+        <a href="{% url 'materias:editar' materia.codigo %}" class="btn btn-primario">Editar</a>
+        <a href="{% url 'materias:baja' materia.codigo %}" class="btn btn-peligro">Eliminar</a>
+    </div>
+
+    <h2>Alumnos inscriptos ({{ inscripciones.count }})</h2>
+
+    {% if inscripciones %}
+        <table class="tabla-materias">
+            <thead>
+                <tr>
+                    <th>Alumno</th>
+                    <th>Condicion</th>
+                    <th>Nota final</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inscripcion in inscripciones %}
+                    <tr>
+                        <td>{{ inscripcion.alumno }}</td>
+                        <td>{{ inscripcion.get_condicion_display }}</td>
+                        <td>{{ inscripcion.nota_final|default:"—" }}</td>
+                        <td>
+                            <div class="acciones-fila">
+                                <a href="{% url 'materias:editar_inscripcion' inscripcion.id %}">Editar</a>
+                                <form method="post" action="{% url 'materias:baja_inscripcion' inscripcion.id %}"
+                                        onsubmit="return confirm('¿Quitar a {{ inscripcion.alumno }} de la materia?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-peligro">Quitar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Todavia no hay alumnos inscriptos en esta materia.</p>
+    {% endif %}
+
+    <h2>Inscribir alumno</h2>
+
+    {% if form_inscribir.alumno.field.queryset %}
+        <form method="post" action="{% url 'materias:inscribir' materia.codigo %}" class="form-alta">
+            {% csrf_token %}
+            {% for field in form_inscribir %}
+                <div class="campo-form">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="errores">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primario">Inscribir</button>
+        </form>
+    {% else %}
+        <p>No quedan alumnos activos disponibles para inscribir en esta materia.</p>
+    {% endif %}
+{% endblock %}

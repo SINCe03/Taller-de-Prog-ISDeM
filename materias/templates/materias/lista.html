@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Materias{% endblock %}
+
+{% block contenido %}
+    <h2>Listado de Materias</h2>
+
+    <form method="get" class="form-busqueda">
+        <input type="text" name="q"
+                value="{{ termino }}"
+                placeholder="Buscar por nombre o código..."
+                class="input-busqueda">
+        <button type="submit" class="btn btn-buscar">Buscar</button>
+        {% if termino %}
+            <a href="{% url 'materias:lista' %}" class="btn-limpiar"> Limpiar</a>
+        {% endif %}
+    </form>
+
+    {% if termino %}
+        <p class="resultado-busqueda">
+            Se encontraron <strong>{{ cantidad }}</strong>
+            resultado{% if cantidad != 1 %}s{% endif %}
+            para "{{ termino }}"
+        </p>
+    {% endif %}
+
+    {% if materias %}
+        <table class="tabla-materias">
+            <thead>
+                <tr>
+                    <th>Codigo</th>
+                    <th>Nombre</th>
+                    <th>Docente</th>
+                    <th>Cuatrimestre</th>
+                    <th>Cupo</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for materia in materias %}
+                    <tr>
+                        <td>{{ materia.codigo }}</td>
+                        <td>{{ materia.nombre }}</td>
+                        <td>{{ materia.docente }}</td>
+                        <td>{{ materia.get_cuatrimestre_display }}</td>
+                        <td>{{ materia.cupo|default:"Sin limite" }}</td>
+                        <td><a href="{% url 'materias:detalle' materia.codigo %}">Ver detalle</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay materias registradas todavía.</p>
+    {% endif %}
+
+    <div class="acciones-form">
+        <a href="{% url 'materias:alta' %}" class="btn btn-primario">+ Nueva materia</a>
+    </div>
+{% endblock %}

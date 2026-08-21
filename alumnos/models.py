@@ -8,7 +8,7 @@ class Alumno(models.Model):
     email      = models.EmailField(unique=True)
     legajo     = models.IntegerField(
         unique=True,
-        validators=[MinValueValidator(1, message="El legajo debe ser un número positivo.")]
+        validators=[MinValueValidator(1, message="El legajo debe ser un numero positivo.")]
     )
     activo     = models.BooleanField(default=True)
     fecha_alta = models.DateTimeField(auto_now_add=True)

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar {{ materia.nombre }}{% endblock %}
+
+{% block contenido %}
+    <h2>Eliminar Materia</h2>
+
+    <div class="confirmacion-baja">
+        <p>¿Estas seguro de que queres eliminar la siguiente materia? Se van a borrar tambien todas sus inscripciones. Esta accion no se puede deshacer.</p>
+
+        <table class="tabla-detalle">
+            <tr><th>Código</th><td>{{ materia.codigo }}</td></tr>
+            <tr><th>Nombre</th><td>{{ materia.nombre }}</td></tr>
+            <tr><th>Docente</th><td>{{ materia.docente }}</td></tr>
+            <tr><th>Inscriptos</th><td>{{ materia.inscripciones.count }}</td></tr>
+        </table>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="acciones-form">
+                <button type="submit" class="btn btn-peligro">Sí, eliminar</button>
+                <a href="{% url 'materias:detalle' materia.codigo %}" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

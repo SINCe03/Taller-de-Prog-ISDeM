@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework', #Nueva linea para el framework REST
     'alumnos',
+    'materias',
 ]
 
 MIDDLEWARE = [

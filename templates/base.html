@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Instituto{% endblock %} • ISDEM</title>
+    <title>{% block title %}Instituto{% endblock %} · ISDEM</title>
     <link rel="stylesheet" href="{% static 'alumnos/css/estilos.css' %}">
 </head>
 <body>
@@ -12,8 +12,10 @@
     <header class="navbar">
         <h1>🎓 Instituto Superior del Milagro</h1>
         <nav>
-            <a href="{% url 'alumnos:lista' %}">Listado de alumnos</a>
+            <a href="{% url 'alumnos:lista' %}">Alumnos</a>
             <a href="{% url 'alumnos:alta' %}">+ Nuevo alumno</a>
+            <a href="{% url 'materias:lista' %}">Materias</a>
+            <a href="{% url 'materias:alta' %}">+ Nueva materia</a>
         </nav>
     </header>
 
@@ -30,7 +32,7 @@
     </main>
 
     <footer>
-        <p>ISDEM N° 8207 — Taller de Programación — Comisión 2.1</p>
+        <p>ISDEM N° 8207 — Taller de Programacion — Comision 2.1</p>
     </footer>
 
 </body>
